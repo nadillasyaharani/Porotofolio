@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nadilla Syaharani portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a social media and digital strategist, with case studies of KOL campaigns, social media management, paid media, campaign videos and pitch decks. Visitors drag through an infinite gallery of work, watch the campaign videos, throw falling tool tags around and write a message as a sentence. Black background, large white serif lettering and a soft pink accent, like an award-style creative portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--panel:#141414;--ink:#f3f1ec;--mute:#9b978f;--line:#2b2b2b;--acc:#ff7eb6;
+--disp:"Instrument Serif","Times New Roman",serif;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:400;font-family:var(--disp);line-height:1}
+p{margin:0 0 1em}
+.band{padding-block:clamp(64px,9vw,140px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lbl{font:600 13px/1.3 var(--sans);color:var(--mute);margin:0 0 14px}
+.h2{font-size:clamp(52px,8vw,128px);line-height:.95}
+.h2 i{color:var(--acc)}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:transform 1s cubic-bezier(.8,0,.2,1)}
+#loader.out{transform:translateY(-101%)}
+#loader .n{font:400 clamp(80px,18vw,240px)/1 var(--disp)}
+#loader .s{font:500 15px var(--sans);color:var(--mute);position:absolute;bottom:10vh;left:0;right:0;text-align:center}
+
+/* nav */
+nav{position:fixed;top:0;inset-inline:0;z-index:50;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:10px max(5vw,16px);background:linear-gradient(#0a0a0a 30%,rgba(10,10,10,0));font:600 15px var(--sans)}
+nav .me{font:italic 400 24px var(--disp);text-decoration:none}
+nav .links{display:flex;gap:clamp(14px,2.4vw,30px)}
+nav .links a{text-decoration:none;padding:12px 0;color:var(--mute)}
+nav .links a:hover{color:var(--ink)}
+#clock{color:var(--mute);font-variant-numeric:tabular-nums}
+@media(max-width:620px){#clock{display:none}}
+
+/* hero */
+#hero{min-height:100svh;display:grid;align-items:center;padding-top:96px;overflow:hidden}
+#hero .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+#hero h1{font-size:clamp(64px,10.5vw,170px);line-height:.92;letter-spacing:-.01em}
+#hero h1 span{display:block}
+#hero h1 i{color:var(--acc)}
+#hero .role{font:500 clamp(17px,1.5vw,20px)/1.45 var(--sans);max-width:36ch;margin:32px 0 0}
+#hero .meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;color:var(--mute);font:500 14px var(--sans)}
+#hero .pic{position:relative;display:grid;place-items:end center;aspect-ratio:4/5;max-height:80svh}
+#hero .pic::before{content:"";position:absolute;inset:6% -4% 0;border-radius:50% 50% 0 0;background:#1a1a1a;border:1px solid var(--line)}
+#hero .pic img{position:relative;height:100%;width:auto;object-fit:contain;filter:grayscale(1) contrast(1.05);transform:translateY(calc(var(--p,0)*50px))}
+.trail{position:fixed;width:160px;aspect-ratio:3/4;object-fit:cover;pointer-events:none;z-index:40;transform:translate(-50%,-50%) scale(.6) rotate(var(--r));opacity:0;transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.trail.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--r))}
+@media(max-width:760px){#hero{min-height:auto}#hero .grid{grid-template-columns:1fr}#hero .pic{order:-1;aspect-ratio:auto;height:min(52svh,440px);max-height:none;width:100%;overflow:hidden}#hero .pic img{transform:none}}
+
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:18px 0}
+.mq div{display:flex;width:max-content;animation:mq 40s linear infinite;font:italic 400 clamp(26px,3.4vw,46px)/1.1 var(--disp);gap:.7em}
+.mq span::after{content:"✦";font-size:.5em;vertical-align:middle;margin-left:.7em;color:var(--acc)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* about */
+#about .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);margin-top:36px;align-items:end}
+.big{font:400 clamp(26px,2.9vw,42px)/1.25 var(--disp)}
+.big .w{opacity:var(--o,.25);transition:opacity .25s}
+#about .side p{color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.stats div{background:var(--bg);padding:24px 20px}
+.stats b{display:block;font:400 clamp(48px,5.5vw,84px)/1 var(--disp);margin-bottom:10px}
+.stats span{font:500 14px/1.4 var(--sans);color:var(--mute)}
+#about .side{margin-top:28px;color:var(--mute);max-width:46ch}
+@media(max-width:760px){#about .grid{grid-template-columns:1fr}}
+/* brands */
+.brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(50%,180px),1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:clamp(32px,4vw,56px)}
+.brand{all:unset;box-sizing:border-box;aspect-ratio:3/2;display:grid;place-items:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px;transition:background .35s;cursor:default;position:relative;overflow:hidden}
+.brand img{max-height:48px;max-width:76%;width:auto;filter:brightness(0) invert(1);opacity:.8;transition:filter .35s,opacity .35s,transform .35s}
+.brand img.sq{max-height:72px}
+.brand .wm{font:400 clamp(22px,2vw,30px)/1.05 var(--disp);text-align:center;transition:color .35s,transform .35s}
+.brand .wm i{color:var(--acc)}
+.brand:hover,.brand.on{background:#fff}
+.brand:hover img,.brand.on img{filter:none;opacity:1;transform:scale(1.08)}
+.brand:hover .wm,.brand.on .wm{color:#111;transform:scale(1.06)}
+.brand:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.brand.more .wm{font-style:italic;color:var(--acc)}
+/* paid */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:clamp(32px,4vw,56px);counter-reset:s}
+.steps div{background:var(--bg);padding:24px 22px;position:relative}
+.steps b{display:block;font:400 clamp(28px,2.6vw,38px)/1.1 var(--disp);margin-bottom:10px}
+.steps b::after{content:" →";color:var(--acc)}
+.steps div:last-child b::after{content:""}
+.steps span{color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chips span{font:600 14px var(--sans);padding:10px 16px;border:1px solid #555;border-radius:40px}
+@media(max-width:600px){.brands{grid-template-columns:repeat(3,minmax(0,1fr))}.brand{aspect-ratio:4/3;padding:10px}.brand img{max-height:30px}.brand img.sq{max-height:50px}.brand .wm{font-size:18px}}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* experience */
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(16px,3vw,48px);margin-top:clamp(36px,5vw,64px)}
+.bd .disc{max-width:300px;margin-inline:auto}
+.bd{text-align:center}
+.bd .disc{position:relative;aspect-ratio:1;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center}
+.bd svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 26s linear infinite}
+.bd svg text{font:600 13.5px var(--sans);fill:var(--mute);letter-spacing:.06em}
+.bd img{width:52%;transition:transform .4s}
+.bd:hover img{transform:scale(1.08) rotate(-4deg)}
+.bd h3{font-size:clamp(22px,2.2vw,30px);margin-top:18px;line-height:1.1}
+.bd p{color:var(--acc);font:600 14px var(--sans);margin:8px 0 0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tl{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.tl li{display:grid;grid-template-columns:8.5em minmax(0,1.1fr) minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .3s}
+.tl li:hover{padding-inline-start:12px}
+.tl .y{font:600 14px var(--sans);color:var(--mute)}
+.tl .t{font:400 clamp(22px,2.3vw,32px)/1.15 var(--disp)}
+.tl .c{color:var(--mute);font-size:16px}
+@media(max-width:760px){.badges{grid-template-columns:repeat(2,minmax(0,1fr))}.tl li{grid-template-columns:1fr;gap:6px}}
+
+/* gallery */
+#work{padding-bottom:0}
+#work .top{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:32px}
+#work .top p{color:var(--mute);max-width:30ch;margin:0}
+#gal{height:min(88svh,860px);overflow:hidden;position:relative;cursor:grab;touch-action:pan-y;user-select:none;border-block:1px solid var(--line)}
+#gal.drag{cursor:grabbing}
+#gal figure{position:absolute;left:0;top:0;margin:0;will-change:transform}
+#gal img{width:100%;height:calc(100% - 26px);object-fit:cover;pointer-events:none;filter:grayscale(.85);transition:filter .4s}
+#gal figure:hover img{filter:none}
+#gal figcaption{font:500 13px/26px var(--sans);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* chapter */
+.chap{padding-block:clamp(80px,12vw,180px);text-align:center;overflow:hidden;border-top:1px solid var(--line)}
+.chap .lbl{margin-bottom:6px}
+.chap h2{font-size:clamp(56px,10vw,180px);line-height:.95;transform:translateX(calc(var(--sc,0)*-5vw))}
+.chap h2 i{color:var(--acc)}
+
+/* case */
+.case{border-top:1px solid var(--line)}
+.case>.wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,88px);align-items:start}
+.case.flip>.wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.case.flip .head{order:2}
+.case .head{position:sticky;top:96px}
+.case h3{font-size:clamp(46px,5.4vw,88px);line-height:1}
+.case h3 i{font-style:italic}
+.case .tag{font:500 16px/1.4 var(--sans);color:var(--acc);margin-top:14px}
+.case .txt{margin-top:24px}
+.case .txt p{color:#cfcbc4}
+.deco{display:flex;gap:10px;margin-top:24px;align-items:end}
+.deco img{height:clamp(64px,7vw,104px);width:auto;transform:translateY(calc(var(--sc,0)*-14px)) rotate(calc(var(--sc,0)*6deg))}
+.nums{display:flex;flex-wrap:wrap;gap:18px 40px;margin-top:26px}
+.nums div{border-top:1px solid var(--acc);padding-top:10px;min-width:6.5em}
+.nums b{display:block;font:400 clamp(38px,3.8vw,58px)/1 var(--disp)}
+.nums span{font:500 14px/1.4 var(--sans);color:var(--mute)}
+.col{display:grid;gap:clamp(8px,1vw,14px);grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.col .tile{aspect-ratio:4/5}
+.col .wide{grid-column:1/-1;aspect-ratio:16/10}
+.col.c3 .tile{aspect-ratio:9/16}
+.col.one .tile{aspect-ratio:16/9}
+.tile{all:unset;cursor:zoom-in;overflow:hidden;position:relative;display:block;background:var(--panel);border-radius:4px}
+.tile:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.tile img,.tile video{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.tile:hover img,.tile:hover video{transform:scale(1.04)}
+.tile .pl{position:absolute;left:10px;bottom:10px;background:rgba(10,10,10,.75);color:var(--ink);font:600 12px var(--sans);padding:6px 10px;border-radius:30px;backdrop-filter:blur(6px)}
+.col.fit .tile{background:#fff}.col.fit img{object-fit:contain}
+.count{display:none;font:600 13px var(--sans);color:var(--mute);margin-top:10px}
+@media(max-width:900px){.case>.wrap,.case.flip>.wrap{grid-template-columns:1fr}.case.flip .head{order:0}.case .head{position:static}
+ .case .col{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px);scrollbar-width:none}
+ .case .col::-webkit-scrollbar{display:none}
+ .case .col .tile,.case .col .wide{flex:0 0 78%;scroll-snap-align:start;aspect-ratio:4/5}
+ .case .col.c3 .tile{flex-basis:58%;aspect-ratio:9/16}
+ .case .col.one .tile{flex-basis:100%;aspect-ratio:16/9}
+ .count{display:block}}
+
+/* pair */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.pair>div{padding:clamp(28px,5vw,72px) max(5vw,16px);text-align:center}
+.pair>div+div{border-left:1px solid var(--line)}
+.pair h3{font-size:clamp(44px,5vw,80px)}
+.pair .tile{margin:28px auto 0;max-width:440px;border-radius:0}
+@media(max-width:700px){.pair{grid-template-columns:1fr}.pair>div+div{border-left:0;border-top:1px solid var(--line)}}
+
+/* video strip */
+.vs .top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.strip{display:flex;gap:clamp(10px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-color:#444 transparent}
+.strip>div{flex:0 0 clamp(210px,23vw,300px);scroll-snap-align:start}
+.strip .tile{aspect-ratio:9/16;width:100%}
+.strip h4{font:400 clamp(22px,2vw,28px)/1.15 var(--disp);margin:14px 0 0}
+.ctl{display:flex;gap:10px}
+.btn{font:600 15px var(--sans);min-height:44px;min-width:44px;padding:0 20px;border-radius:44px;border:1px solid #555;background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,#gal:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* decks */
+.decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:clamp(12px,1.6vw,22px);margin-top:clamp(32px,4vw,52px)}
+.decks .tile{aspect-ratio:16/9;border-radius:4px}
+.decks .tile img{object-fit:cover}
+.decks span{display:block;font:500 14px/1.35 var(--sans);color:var(--mute);margin-top:10px}
+.decks .more{display:grid;place-items:center;font:italic 400 clamp(32px,3vw,44px) var(--disp);border:1px dashed #555;border-radius:4px;aspect-ratio:16/9}
+
+/* tools */
+#pit{position:relative;height:clamp(380px,46vw,520px);margin-top:28px;border-bottom:1px solid #555;overflow:hidden}
+#pit.flow{height:auto;display:flex;flex-wrap:wrap;gap:10px;padding-bottom:20px}
+.chip{font:600 clamp(15px,1.5vw,19px)/1 var(--sans);padding:14px 22px;border-radius:40px;background:var(--ink);color:var(--bg);white-space:nowrap;user-select:none;touch-action:none;cursor:grab}
+.chip:nth-child(3n){background:var(--acc);color:#1a0610}
+.chip:nth-child(4n){background:transparent;color:var(--ink);border:1px solid var(--ink)}
+#pit:not(.flow) .chip{position:absolute;left:0;top:0;will-change:transform}
+
+/* notice */
+#notice{border-top:1px solid var(--line)}
+#notice .wrap{max-width:980px;text-align:center}
+#notice h2{font-size:clamp(44px,6vw,88px);margin-bottom:28px}
+#notice p{font:400 clamp(22px,2.4vw,32px)/1.35 var(--disp);color:#cfcbc4}
+
+/* contact */
+#contact{border-top:1px solid var(--line)}
+#contact h2{font-size:clamp(80px,15vw,240px);line-height:.9}
+#contact h2 i{color:var(--acc)}
+.sent{font:400 clamp(28px,3.4vw,48px)/1.7 var(--disp);margin-block:clamp(32px,4vw,56px);max-width:1100px}
+.sent input,.sent select{font:italic 400 1em var(--disp);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--acc);padding:0 .15em;width:var(--w,7em);max-width:100%;min-height:44px;border-radius:0}
+.sent select option{color:#111}
+.sent input::placeholder{color:#6d6a65}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.solid:hover{background:var(--acc);border-color:var(--acc);color:#1a0610}
+#msg{font:500 15px var(--sans);color:var(--mute);min-height:1.5em;margin-top:14px}
+.info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(48px,6vw,88px);border-top:1px solid var(--line);padding-top:28px}
+.info b{display:block;font:600 13px var(--sans);color:var(--mute);margin-bottom:6px}
+.info a,.info span{font-size:18px;overflow-wrap:anywhere}
+@media(max-width:760px){.info{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer{text-align:center;overflow:hidden;padding-top:clamp(40px,6vw,80px)!important}
+footer .ty{font:400 clamp(90px,21vw,330px)/.85 var(--disp);letter-spacing:-.02em}
+footer .ty i{color:var(--acc)}
+footer small{display:block;font:500 14px var(--sans);color:var(--mute);margin-top:28px}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:90;background:rgba(5,5,5,.95);display:none;place-items:center;padding:64px 16px 24px}
+#lb.on{display:grid}
+#lbm img,#lbm video{max-height:80svh;max-width:min(92vw,1300px);width:auto;margin:auto}
+#lbc{color:var(--mute);font:500 15px var(--sans);text-align:center;margin-top:14px}
+#lb .x{position:absolute;top:12px;right:16px}
+#lb .pv,#lb .nx{position:absolute;top:50%;transform:translateY(-50%)}
+#lb .pv{left:12px}#lb .nx{right:12px}
+
+#cur{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--ink);pointer-events:none;z-index:95;transition:width .25s,height .25s,background .25s;display:grid;place-items:center;font:600 12px var(--sans);color:var(--bg);mix-blend-mode:difference}
+#cur.big{width:76px;height:76px;mix-blend-mode:normal;background:var(--acc);color:#1a0610}
+@media(pointer:coarse){#cur{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#loader{display:none}}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true"><div class="n" id="ln">0</div><div class="s">Nadilla Syaharani, portfolio 2026</div></div>
+<div id="cur"></div>
+
+<nav>
+ <a class="me" href="#hero">Nadilla S.</a>
+ <div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+ <span id="clock">Jakarta</span>
+</nav>
+
+<header id="hero" class="band">
+ <div class="wrap grid">
+  <div>
+   <p class="lbl">Creative portfolio 2026</p>
+   <h1><span>Nadilla</span><span><i>Syaharani</i></span></h1>
+   <p class="role">Senior Social Media &amp; Digital Strategist. Agency background across 20+ brands in FMCG, beauty, F&amp;B, retail and tech.</p>
+   <div class="meta"><span>Based in Jakarta</span><span>KOL, social, paid media</span><span>Open to new roles</span></div>
+  </div>
+  <div class="pic"><img src="img/portrait.webp" alt="Portrait of Nadilla Syaharani"></div>
+ </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div id="mqi"></div></div>
+
+<section id="about" class="band">
+ <div class="wrap">
+  <h2 class="h2">About <i>me</i></h2>
+  <div class="grid">
+   <div>
+    <p class="big" id="reveal">Where strategy meets creativity. I turn audience insights into social campaigns that look good and deliver measurable results.</p>
+    <p class="side">Social media and digital strategist with agency experience across 20+ brands, from KOL campaigns and content production to paid media and client pitches.</p>
+   </div>
+   <div class="stats">
+    <div><b>20+</b><span>brands across FMCG, beauty, F&amp;B, retail and tech</span></div>
+    <div><b>8</b><span>people in the team I led directly</span></div>
+    <div><b>20+</b><span>client pitches with strategy and decks</span></div>
+    <div><b>30%</b><span>better paid campaign ROI on Meta and TikTok, at best</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="exp" class="band" style="border-top:1px solid var(--line)">
+ <div class="wrap">
+  <h2 class="h2">My <i>experience</i></h2>
+  <div class="badges" id="badges"></div>
+ </div>
+</section>
+
+<section id="brands" class="band" style="border-top:1px solid var(--line)">
+ <div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap"><h2 class="h2">Brands I’ve <i>handled</i></h2><p style="color:var(--mute);max-width:30ch;margin:0">From banks and energy to snacks, beauty and tech. Hover or tap a logo.</p></div>
+  <div class="brands" id="brandgrid"></div>
+ </div>
+</section>
+
+<section id="work" class="band" style="border-top:1px solid var(--line)">
+ <div class="wrap top"><h2 class="h2">The <i>work</i></h2><p>Drag around the gallery to see everything at once. Tap any piece to open it.</p></div>
+ <div id="gal" aria-label="Gallery of all work, drag or use arrow keys to explore"></div>
+</section>
+
+<div id="cases"></div>
+
+<section id="tools" class="band" style="border-top:1px solid var(--line)">
+ <div class="wrap">
+  <h2 class="h2"><i>Tools</i></h2>
+  <p class="lbl" style="margin-top:16px">Grab the tags and throw them around.</p>
+  <div id="pit" class="flow"></div>
+ </div>
+</section>
+
+<section id="notice" class="band">
+ <div class="wrap">
+  <h2>Confidentiality <i>notice</i></h2>
+  <p>Due to confidentiality agreements, not all brand projects and detailed performance data can be shared in this portfolio. Selected case studies are presented to represent my scope of work, experience, and capabilities.</p>
+ </div>
+</section>
+
+<section id="contact" class="band">
+ <div class="wrap">
+  <h2>Let’s <i>work</i></h2>
+  <p style="font-size:clamp(17px,1.6vw,20px);color:#cfcbc4;max-width:62ch;margin-top:28px">Thanks for exploring my portfolio. I specialize in social media, digital, and campaign strategy, turning insights and ideas into creative executions that connect with audiences and deliver results. Feel free to reach out if you’d like to collaborate, discuss new opportunities, or bring impactful ideas to life together.</p>
+  <form id="f" class="sent" novalidate>
+   Hi Nadilla, I’m <input id="fn" placeholder="your name" aria-label="Your name">
+   from <input id="fc" placeholder="company" aria-label="Company">.
+   I’d love to talk about <select id="ft" aria-label="Topic" style="--w:9em"><option>a full-time role</option><option>a campaign project</option><option>a freelance brief</option><option>a collaboration</option></select>.
+   You can reach me at <input id="fe" type="email" placeholder="your email" aria-label="Your email">.
+  </form>
+  <div class="acts"><a class="btn solid" id="send" href="mailto:ndlsyhrn@gmail.com">Open in email app</a><button class="btn" id="copy" type="button">Copy message</button></div>
+  <div id="msg" role="status"></div>
+  <div class="info">
+   <div><b>Email</b><span>ndlsyhrn@gmail.com</span></div>
+   <div><b>LinkedIn</b><a href="https://www.linkedin.com/in/nadilla-syaharani-0412391b9">nadilla-syaharani-0412391b9</a></div>
+   <div><b>Phone</b><span>+62 815 5577 6108</span></div>
+   <div><b>Social media</b><span>@nadillasyhrn</span></div>
+  </div>
+ </div>
+</section>
+<footer class="band"><div class="ty">thank <i>you</i></div><small>Nadilla Syaharani, portfolio 2026</small></footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Viewer"><div><div id="lbm"></div><p id="lbc"></p></div>
+ <button class="btn x" id="lbx" type="button">Close</button><button class="btn pv" id="lbp" type="button" aria-label="Previous">←</button><button class="btn nx" id="lbn" type="button" aria-label="Next">→</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(pointer:fine)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const im=(k,n)=>Array.from({length:n},(_,i)=>`img/${k}-${i+1}.jpg`);
+const vd=(k,n)=>Array.from({length:n},(_,i)=>({v:`vid/${k}-${i+1}.mp4`,p:`img/${k}-${i+1}.jpg`}));
+
+const BADGES=[['b1','Social Media Designer','IndiHome','2022'],['b2','Engagement Specialist','Semut Api Colony Agency','2022'],['b3','Digital Marketing','Travelkif','2023 – 2024'],['b4','Social Media & Digital Strategist','StyleDoubler','2024 – 2026'],['b5','Senior Social Media Engagement Specialist','SEOCopilot','2026'],['b6','Senior Content Marketing','Seven Retail','2026']];
+const TL=[
+ ['2022','Social Media Designer','IndiHome Telkom Banten. Content design, copywriting and monthly giveaways'],
+ ['2022','Engagement Specialist','Semut Api Colony Agency. Community and audience engagement'],
+ ['2023 – 2024','Digital Marketing Intern','Travelkif. Instagram management and Mailchimp email campaigns'],
+ ['2024 – 2026','Social Media Manager & Digital Strategist','StyleDoubler, Jakarta. Led a team of 8 across 20+ brands'],
+ ['2026','Senior Social Media Engagement Specialist','SEOCopilot, Singapore (remote). Reddit-led organic SEO for 10 brands'],
+ ['2026','Senior Content Marketing','Seven Retail, Jakarta. 4% engagement rate in the first month'],
+];
+const BRANDS=[['BCA','bca.png'],['Djarum','djarum.png'],['Vicee','vicee.png'],['IndiHome','indihome.png'],['Travelkif','travelkif.png'],['Sandhiguna','sandhiguna.png'],['Widya Analytic','widya.png'],['TaoKaeNoi','taokaenoi.png'],['YAVA','yava.png'],['Pop Mie','popmie.png'],['Indomilk','indomilk.png'],['Brasov','brasov.png'],['POP MART','popmart.png'],['Blitzy','blitzy.png'],['PhotoPacks.AI','photopacks.png'],['Promopanda','promopanda.png'],['ASUS','asus.png'],['GoFood','gofood.png'],['Pertamina','pertamina.png'],['Mandiri','mandiri.png']];
+const CH={kol:'KOL',sm:'Social media',oth:'Other'};
+const CASES=[
+ {ch:'kol'},
+ {id:'raya',name:'Raya Macam <i>Boss!</i>',cap:'Raya Macam Boss!',tag:'Tao Kae Noi Malaysia',imgs:im('raya',4),n:4,tall:1,deco:['m2','m1','m3'],
+  txt:['A Ramadan–Eid al-Fitr awareness campaign featuring cash prizes and weekly rewards to drive participation. The campaign successfully engaged 10K+ participants, strengthening brand visibility and audience engagement throughout the festive period.','My role focused on the creative side, particularly developing KOL briefs and content guidelines to ensure key messages were delivered clearly and consistently across influencer collaborations.'],
+  nums:[['10K+','participants']]},
+ {id:'brasov',name:'The Possession <i>of Beauty</i>',cap:'The Possession of Beauty, Brasov',tag:'Brasov',imgs:im('brasov',5),n:4,layout:'b',
+  txt:['A hybrid campaign combining an offline immersive make-up ritual experience with digital storytelling through KOLs, MUAs, and social media. I led the end-to-end creative strategy, including concept development, creative briefs, campaign flow, timelines, and overall execution to ensure a cohesive and impactful brand experience across touchpoints.']},
+ {id:'popmart',name:'Love is a <i>Blind Box</i>',cap:'POP MART, Love is a Blind Box',tag:'POP MART Kokas store opening',imgs:im('popmart',3),n:3,tall:1,deco:['t1','t2','t3'],
+  txt:['An influencer-led campaign to drive awareness and foot traffic for POP MART’s store opening in Kokas. I contributed to the creative and strategic execution, including concept development and influencer direction.'],
+  nums:[['11.24%','engagement rate'],['600K+','views'],['20','influencers']]},
+ {ch:'sm'},
+ {id:'tkn',name:'TaoKaeNoi <i>Seoulsation</i>',cap:'TaoKaeNoi Seoulsation',tag:'#MCountdownBarengTaoKaeNoi',imgs:im('tkn',4),n:4,tall:1,deco:['m2','m3'],
+  txt:['A social media–led awareness campaign featuring a Korea trip as the grand prize, along with monthly rewards to sustain audience engagement throughout the campaign period.','I acted as Social Media PIC, managing end-to-end execution from content planning, quality control, to providing strategic direction.'],
+  nums:[['1.8M','reach'],['2.2M','views'],['1,080','new followers']]},
+ {id:'indihome',name:'IndiHome <i>Telkom Banten</i>',cap:'IndiHome Telkom Banten',tag:'Instagram account management',imgs:im('indihome',4),n:4,fit:1,
+  txt:['Managed the IndiHome Instagram account, handling content design, copywriting, and daily audience engagement through comments and interactions. The account was previously inactive with low engagement, and after optimization and consistent content execution, it achieved an increase of approximately 5% in engagement rate.','I also initiated and executed monthly giveaway campaigns to drive interaction and audience growth, ensuring all activities aligned with the brand’s visual identity and content strategy.'],
+  nums:[['~5%','engagement rate increase']]},
+ {id:'travelkif',name:'Travelkif',cap:'Travelkif',tag:'Digital Marketing Intern',imgs:im('travelkif',5),n:5,
+  txt:['As a Digital Marketing Intern, I managed the Travelkif Instagram account, handling content design, copywriting, and daily engagement through comments and interactions to maintain an active and responsive presence.','I also supported email marketing initiatives via Mailchimp, assisting in campaign setup, content creation, and distribution to help strengthen audience communication and engagement.']},
+ {id:'yava',name:'Yava',cap:'Yava TikTok',tag:'TikTok management',imgs:im('yava',3),n:3,tall:1,fit:1,
+  txt:['Handled end-to-end TikTok management, including initial strategy development, content planning, video output (8 videos per month), execution, and performance reporting.','The account consistently achieved campaign KPIs, demonstrating a strong balance between creative execution and data-driven strategy.'],
+  nums:[['1M+','monthly views'],['10%','follower growth'],['8','videos a month']]},
+ {pair:[['Sandhiguna','img/sandhiguna-1.jpg'],['Widya Analytic','img/widya-1.jpg']]},
+ {id:'nayoung',name:'Na-Young',cap:'Na-Young',tag:'Instagram & TikTok',imgs:im('nayoung',5),n:5,
+  txt:['Managed Instagram and TikTok end-to-end, leading the full social media strategy from planning to execution, including SLA setup, content guidelines, visual tone, and brand direction.','I was also hands-on in content production, taking part in shooting, directing, and guiding talent to ensure each piece of content aligned with the brand’s messaging, visual identity, and strategic goals.']},
+ {id:'sd',name:'StyleDoubler',cap:'StyleDoubler',tag:'LinkedIn, Instagram & TikTok',imgs:im('sd',5),n:5,
+  txt:['Managed StyleDoubler’s social media presence across LinkedIn, Instagram, and TikTok, overseeing end-to-end execution from strategy, content planning, to daily management.','I was also responsible for managing paid media accounts, handling campaign setup, optimization, and performance monitoring to ensure all social and advertising efforts aligned with strategic objectives and brand positioning.']},
+ {strip:'Videos',items:vd('video',5).map(x=>({...x,t:''}))},
+ {strip:'Ready to post',items:vd('rtp',4).map((x,i)=>({...x,t:['Pop Mie x Squid Game','Asus ProArt','Pop Mie meet and greet with Bernadya','Indomie x NewJeans'][i]}))},
+ {paidx:1},
+ {ch:'oth'},
+ {id:'goto',name:'GoTo',cap:'GoTo, video snippets for GoFood',tag:'Video on Snippet for GOFOOD',vids:vd('goto',6),n:6,
+  txt:['Served as Project PIC for the launch of GoFood’s new feature, leading the end-to-end execution of 1,300 video snippets produced within one month.','I managed the entire workflow, including client meetings, on-ground coordination with merchants, shooting, editing, distribution to merchants, content flow design, quality control, reporting, and project financial management, ensuring timely delivery and alignment with project objectives.'],
+  nums:[['1,300','video snippets'],['1','month']]},
+ {id:'fete',name:'Fête de <i>l’Archipel</i>',cap:'Fête de l’Archipel bumper video',tag:'Bumper video',vids:vd('fete',1),n:1,wide:1,
+  txt:['Bumper video for the Paris Fashion Week event held by Bank Indonesia and the Indonesian Embassy in Paris (Fête de l’Archipel), as one of the sponsors.']},
+ {decks:['Sarga.co 2026 plan','PLN digital ads','PSA Singapore SMM and influencer strategy','Miwa Pattern','Corkcicle x Sanrio KOL proposal','Mazda KOL campaign plan, IIMS 2026','CNY 2026 Bank Mandiri content ideation','Brasov x Smiley, Smell Your Mood','Changhong 2026 proposal','Gojek social media mockup','Paxel at SIAL Interfood 2025','Stanley influencer awareness plan','Charm','ASUS idea proposal']},
+];
+const TOOLS=['Meta Ads Manager','Meta Business Suite','TikTok Ads','Google Ads','Google Analytics 4','Hootsuite','Buffer','Sprout Social','Brandwatch','Talkwalker','Social Blade','Mailchimp','Slack','Notion','Canva','CapCut','Photoshop','Figma','Google Workspace'];
+
+/* registry for the viewer */
+const LB=[];
+const tile=(o,cls='')=>{const i=LB.push(o)-1;const media=o.v?`<video muted loop playsinline preload="none" poster="${o.p}" data-src="${o.v}" aria-label="${esc(o.cap)}"></video><span class="pl">Play with sound</span>`:`<img loading="lazy" src="${o.src}" alt="${esc(o.cap)}">`;return `<button class="tile ${cls}" type="button" data-i="${i}" aria-label="Open ${esc(o.cap)}">${media}</button>`};
+
+/* render */
+$('#mqi').innerHTML=Array(2).fill(['Social media strategy','KOL & influencer campaigns','Paid social','Content production','Pitch decks','Social listening','Community-led SEO'].map(t=>`<span>${t}</span>`).join('')).join('');
+$('#badges').innerHTML=BADGES.map(([k,t,w,y],i)=>`<div class="bd"><div class="disc"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c${i}" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text><textPath href="#c${i}">${esc((w+'  ✦  '+y+'  ✦  ').repeat(w.length>20?1:2))}</textPath></text></svg><img src="img/${k}.webp" alt=""></div><h3>${esc(t)}</h3><p>${esc(w)}, <span style="white-space:nowrap">${y}</span></p></div>`).join('');
+$('#brandgrid').innerHTML=BRANDS.map(([n,f])=>`<button class="brand" type="button" aria-label="${esc(n)}">${f&&f.includes('.')?`<img src="logo/${f}" alt="${esc(n)} logo" loading="lazy" class="${/sandhiguna|taokaenoi|popmie/.test(f)?'sq':''}">`:`<span class="wm">${esc(n)}</span>`}</button>`).join('')+'<div class="brand more"><span class="wm">and more</span></div>';
+$$('.brand').forEach(b=>b.addEventListener('click',()=>{const on=b.classList.contains('on');$$('.brand.on').forEach(x=>x.classList.remove('on'));if(!on)b.classList.add('on')}));
+let flip=false;const numsH=n=>n?`<div class="nums">${n.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}</div>`:'';
+$('#cases').innerHTML=CASES.map(c=>{
+ if(c.ch)return `<section class="chap" id="${c.ch}"><h2>${CH[c.ch]} <i>projects</i></h2></section>`;
+ if(c.pair)return `<section class="pair">${c.pair.map(([n,s])=>`<div><p class="lbl">Instagram feed</p><h3>${n}</h3>${tile({src:s,cap:n+' Instagram feed'})}</div>`).join('')}</section>`;
+ if(c.strip)return `<section class="band vs" style="border-top:1px solid var(--line)"><div class="wrap"><div class="top"><h2 class="h2">${c.strip}</h2><div class="ctl"><button type="button" class="btn sp" aria-label="Scroll left">←</button><button type="button" class="btn sn" aria-label="Scroll right">→</button></div></div><div class="strip">${c.items.map(x=>`<div>${tile({v:x.v,p:x.p,cap:x.t||c.strip})}${x.t?`<h4>${esc(x.t)}</h4>`:''}</div>`).join('')}</div></div></section>`;
+ if(c.paidx)return `<section class="band" id="paid" style="border-top:1px solid var(--line)"><div class="wrap"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,5vw,80px);align-items:end"><h2 class="h2">Paid <i>media</i></h2><div><p style="color:#cfcbc4;margin:0">Hands-on experience planning and running paid social campaigns on Meta (Facebook and Instagram) and TikTok for FMCG and F&amp;B brands, with both awareness and traffic objectives.</p><div class="nums" style="margin-top:20px"><div><b>Up to 30%</b><span>better campaign ROI</span></div></div></div></div><div class="steps"><div><b>Plan</b><span>Objectives, audience targeting and budget allocation per platform.</span></div><div><b>Set up</b><span>Campaign structure, placements and creative assets in Ads Manager.</span></div><div><b>Optimize</b><span>Monitoring delivery, CPM and video views, shifting budget to what works.</span></div><div><b>Report</b><span>Performance reports with insights and next-step recommendations.</span></div></div><div class="chips"><span>Meta Ads Manager</span><span>TikTok Ads Manager</span><span>Meta Business Suite</span><span>Google Analytics 4</span></div></div></section>`;
+ if(c.decks)return `<section class="band" style="border-top:1px solid var(--line)"><div class="wrap"><h2 class="h2">Pitch <i>decks</i></h2><p class="lbl" style="margin-top:16px">For the brands I have created</p><div class="decks">${c.decks.map((t,i)=>`<div>${tile({src:`img/pitch-${i+1}.jpg`,cap:t})}<span>${esc(t)}</span></div>`).join('')}<div class="more">and more</div></div></div></section>`;
+ const items=c.vids?c.vids.map(x=>({v:x.v,p:x.p,cap:c.cap})):c.imgs.map(s=>({src:s,cap:c.cap}));
+ flip=!flip;const cnt=items.length,cls=cnt===1?'one':cnt>=6?'c3':'';const ncol=cnt>=6?3:2;
+ const grid=`<div class="col ${cls} ${c.fit?'fit':''}" style="--n:${ncol}">${items.map((o,i)=>tile(o,cnt%2&&cnt>1&&i===0&&ncol===2?'wide':'')).join('')}</div>${cnt>1?`<p class="count">Swipe to see all ${cnt}</p>`:''}`;
+ return `<section class="case band ${flip?'':'flip'}" id="${c.id}"><div class="wrap"><div class="head"><h3>${c.name}</h3><p class="tag">${c.tag}</p>${numsH(c.nums)}<div class="txt">${c.txt.map(p=>`<p>${p}</p>`).join('')}</div>${c.deco?`<div class="deco">${c.deco.map(d=>`<img src="img/${d}.webp" alt="" loading="lazy">`).join('')}</div>`:''}</div><div>${grid}</div></div></section>`;
+}).join('');
+$('#pit').innerHTML=TOOLS.map(t=>`<span class="chip">${t}</span>`).join('');
+
+/* strips */
+$$('.vs').forEach(s=>{const st=s.querySelector('.strip');s.querySelector('.sp').onclick=()=>st.scrollBy({left:-st.clientWidth*.8,behavior:'smooth'});s.querySelector('.sn').onclick=()=>st.scrollBy({left:st.clientWidth*.8,behavior:'smooth'})});
+
+/* inline videos: play muted while on screen */
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!RM)v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px 0px'});
+$$('video[data-src]').forEach(v=>vio.observe(v));
+
+/* viewer */
+let cur=-1;const lb=$('#lb');
+const show=i=>{cur=(i+LB.length)%LB.length;const x=LB[cur];
+ $('#lbm').innerHTML=x.v?`<video src="${x.v}" poster="${x.p}" controls autoplay playsinline></video>`:`<img src="${x.src}" alt="${esc(x.cap)}">`;
+ $('#lbc').textContent=x.cap;lb.classList.add('on');$$('#cases video').forEach(v=>v.pause());$('#lbx').focus()};
+const hide=()=>{lb.classList.remove('on');$('#lbm').innerHTML='';cur=-1;$$('#cases video').forEach(v=>{const r=v.getBoundingClientRect();if(v.src&&r.bottom>0&&r.top<innerHeight&&!RM)v.play().catch(()=>{})})};
+document.addEventListener('click',e=>{const b=e.target.closest('.tile[data-i]');if(b)show(+b.dataset.i)});
+$('#lbx').onclick=hide;$('#lbp').onclick=()=>show(cur-1);$('#lbn').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)hide()});
+addEventListener('keydown',e=>{if(cur<0)return;if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+
+/* loader */
+const ld=$('#loader');
+if(RM)ld.remove();else{const t0=performance.now();const step=t=>{const n=Math.min(100,Math.round((t-t0)/13));$('#ln').textContent=n;if(n<100)requestAnimationFrame(step);else setTimeout(()=>{ld.classList.add('out');setTimeout(()=>ld.remove(),1100)},150)};requestAnimationFrame(step)}
+
+/* clock */
+const ck=()=>{try{$('#clock').textContent='Jakarta '+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(e){}};ck();setInterval(ck,30000);
+
+/* cursor */
+const cu=$('#cur');
+if(FINE&&!RM){let mx=-99,my=-99,cx=-99,cy=-99;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;const t=e.target.closest('.tile,#gal');cu.classList.toggle('big',!!t);cu.textContent=t?(t.id==='gal'?'Drag':(t.querySelector('video')?'Play':'View')):''});
+ const loop=()=>{cx+=(mx-cx)*.2;cy+=(my-cy)*.2;cu.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;requestAnimationFrame(loop)};loop()}else cu.remove();
+
+/* hero image trail */
+const trailSrc=LB.map(x=>x.src||x.p).filter(s=>!/pitch|paid|indihome-4|yava-3/.test(s));
+if(FINE&&!RM){const pool=Array.from({length:7},()=>{const e=document.createElement('img');e.className='trail';e.alt='';document.body.append(e);return e});
+ let k=0,lx=0,ly=0,si=0;$('#hero').addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-lx,e.clientY-ly)<110)return;lx=e.clientX;ly=e.clientY;const el=pool[k++%pool.length];el.src=trailSrc[si++%trailSrc.length];el.style.left=lx+'px';el.style.top=ly+'px';el.style.setProperty('--r',(Math.random()*14-7)+'deg');el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),650)})}
+
+/* scroll effects */
+const words=$('#reveal');words.innerHTML=words.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
+const ws=$$('#reveal .w'),scs=$$('.chap h2,.deco img');
+const onScroll=()=>{const vh=innerHeight;
+ const r=words.getBoundingClientRect();const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.3)));const lit=Math.round(p*ws.length);ws.forEach((w,i)=>w.style.setProperty('--o',i<lit?1:.25));
+ const h=$('#hero').getBoundingClientRect();$('#hero .pic').style.setProperty('--p',Math.max(0,-h.top/h.height));
+ scs.forEach(e=>{const b=e.getBoundingClientRect();e.style.setProperty('--sc',((b.top+b.height/2)/vh-.5)*2)})};
+if(!RM){addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});onScroll()}else ws.forEach(w=>w.style.setProperty('--o',1));
+
+/* infinite gallery */
+const gal=$('#gal');
+const GI=LB.map((x,i)=>({s:x.src||x.p,cap:x.cap,i}));
+let cw,chh,cols,rows,W,H,figs=[];
+const build=()=>{const s=innerWidth<700?.6:1;cw=270*s;chh=330*s;cols=Math.max(6,Math.ceil(Math.sqrt(GI.length*1.6)));rows=Math.ceil(GI.length/cols);
+ while(rows*chh<gal.clientHeight+chh*2)rows++;while(cols*cw<innerWidth+cw*2)cols++;W=cols*cw;H=rows*chh;
+ gal.innerHTML='';figs=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=GI[(r*cols+c+r*5)%GI.length];const f=document.createElement('figure');const sd=(r*7+c*13)%10;const w=cw*(.6+sd*.024),h=w*(sd%3?1.3:.85)+26;
+  f.style.width=w+'px';f.style.height=h+'px';f.innerHTML=`<img src="${x.s}" alt="${esc(x.cap)}" loading="lazy" draggable="false"><figcaption>${esc(x.cap)}</figcaption>`;f.dataset.i=x.i;
+  f.bx=c*cw+(cw-w)/2+(r%2)*cw*.5;f.by=r*chh+(chh-h)/2;gal.append(f);figs.push(f)}};
+let ox=0,oy=0,vx=RM?0:-.3,vy=RM?0:-.12,drag=false,px=0,py=0,moved=0;const dx0=RM?0:-.3,dy0=RM?0:-.12;
+const mod=(a,n)=>((a%n)+n)%n;
+const place=()=>{for(const f of figs){const x=mod(f.bx+ox+cw,W)-cw,y=mod(f.by+oy+chh,H)-chh;f.style.transform=`translate3d(${x}px,${y}px,0)`}};
+let galOn=false;const gio=new IntersectionObserver(es=>{galOn=es[0].isIntersecting});gio.observe(gal);
+const tick=()=>{if(galOn){if(!drag){ox+=vx;oy+=vy;vx+=(dx0-vx)*.03;vy+=(dy0-vy)*.03}place()}requestAnimationFrame(tick)};
+gal.addEventListener('pointerdown',e=>{drag=true;moved=0;px=e.clientX;py=e.clientY;gal.classList.add('drag');gal.setPointerCapture(e.pointerId)});
+gal.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);ox+=dx;oy+=dy;vx=dx;vy=dy});
+gal.addEventListener('pointerup',e=>{if(!drag)return;drag=false;gal.classList.remove('drag');if(moved<6){const f=document.elementsFromPoint(e.clientX,e.clientY).find(n=>n.matches&&n.matches('#gal figure'));if(f)show(+f.dataset.i)}});
+gal.addEventListener('pointercancel',()=>{drag=false;gal.classList.remove('drag')});
+gal.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){ox-=e.deltaX;e.preventDefault()}},{passive:false});
+gal.tabIndex=0;gal.addEventListener('keydown',e=>{const m={ArrowLeft:[80,0],ArrowRight:[-80,0],ArrowUp:[0,80],ArrowDown:[0,-80]}[e.key];if(m){ox+=m[0];oy+=m[1];place();e.preventDefault()}});
+build();place();requestAnimationFrame(tick);
+let rt;const gro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{build();place()},200)});gro.observe(gal);
+
+/* tools physics */
+const pit=$('#pit');
+const startPhys=()=>{if(!window.Matter||RM)return;const {Engine,Bodies,Composite,Mouse,MouseConstraint,Runner}=Matter;
+ const chips=$$('#pit .chip');const sizes=chips.map(c=>[c.offsetWidth,c.offsetHeight]);pit.classList.remove('flow');
+ const w=pit.clientWidth,h=pit.clientHeight,eng=Engine.create(),st={isStatic:true};
+ Composite.add(eng.world,[Bodies.rectangle(w/2,h+30,w*3,60,st),Bodies.rectangle(-30,h/2,60,h*4,st),Bodies.rectangle(w+30,h/2,60,h*4,st)]);
+ const bodies=chips.map((c,i)=>{const [bw,bh]=sizes[i];const b=Bodies.rectangle(Math.min(w-bw/2-4,Math.max(bw/2+4,40+Math.random()*(w-80))),-60-i*50,bw,bh,{chamfer:{radius:bh/2},restitution:.35,friction:.3,angle:(Math.random()-.5)*.5});Composite.add(eng.world,b);return b});
+ const mouse=Mouse.create(pit);['wheel','mousewheel','DOMMouseScroll'].forEach(t=>mouse.element.removeEventListener(t,mouse.mousewheel));
+ Composite.add(eng.world,MouseConstraint.create(eng,{mouse,constraint:{stiffness:.2}}));Runner.run(Runner.create(),eng);
+ const draw=()=>{bodies.forEach((b,i)=>{chips[i].style.transform=`translate(${b.position.x-sizes[i][0]/2}px,${b.position.y-sizes[i][1]/2}px) rotate(${b.angle}rad)`});requestAnimationFrame(draw)};draw()};
+const pio=new IntersectionObserver(es=>{if(es[0].isIntersecting){pio.disconnect();startPhys()}},{threshold:.35});pio.observe(pit);
+
+/* contact sentence */
+const fit=e=>e.style.setProperty('--w',Math.max(5,(e.value||e.placeholder).length*.5+1)+'em');
+$$('#f input').forEach(e=>{e.addEventListener('input',()=>fit(e));fit(e)});
+const msgText=()=>{const v=id=>$(id).value.trim();return `Hi Nadilla, I’m ${v('#fn')||'…'} from ${v('#fc')||'…'}. I’d love to talk about ${$('#ft').value}. You can reach me at ${v('#fe')||'…'}.`};
+const upd=()=>{$('#send').href='mailto:ndlsyhrn@gmail.com?subject='+encodeURIComponent('Hello from your portfolio')+'&body='+encodeURIComponent(msgText())};
+$('#f').addEventListener('input',upd);$('#f').addEventListener('change',upd);$('#f').addEventListener('submit',e=>e.preventDefault());upd();
+$('#send').addEventListener('click',()=>{$('#msg').textContent='If no email app opened, write to ndlsyhrn@gmail.com, or use Copy message.'});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msgText());$('#msg').textContent='Message copied. Paste it into an email to ndlsyhrn@gmail.com.'}catch(e){$('#msg').textContent='Copy was blocked here. The address is ndlsyhrn@gmail.com.'}});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
